@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/*
+ * Identité d'Ekaaro : piste A « Aube » (docs/identite/Ekaaro-pistes-identite.pdf).
+ *
+ * Les couleurs portent des noms de rôle : un composant écrit bg-brand ou text-muted, jamais une
+ * teinte brute. La palette par défaut de Tailwind est retirée, donc seules ces couleurs existent.
+ * tests/contrast.test.ts vérifie que les associations texte / fond restent lisibles (WCAG AA).
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Marque, l'indigo : boutons, liens, éléments actifs. */
+  --color-brand: #26338c;
+  --color-brand-strong: #1d2870; /* survol et appui */
+  --color-brand-soft: #e9ebf7; /* fonds teintés, option sélectionnée */
+  --color-on-brand-muted: #cdd2f2; /* texte secondaire posé sur l'indigo */
+
+  /* Accent, le safran : le soleil, les pastilles. Jamais comme couleur de texte. */
+  --color-accent: #f2a541;
+  --color-accent-soft: #fdf0dc;
+
+  /* Texte : Nuit pour le principal, Ardoise pour le secondaire. */
+  --color-ink: #151a33;
+  --color-muted: #565d78;
+
+  /* Surfaces : Brume pour le fond des écrans, blanc pour les cartes et les champs. */
+  --color-ground: #f4f5fa;
+  --color-surface: #ffffff;
+  --color-line: #dfe2ee;
+
+  /* États : Feuille pour l'argent protégé et ce qui est validé, rouge pour les erreurs. */
+  --color-ok: #146b50;
+  --color-ok-soft: #e6f4ee;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fdecea;
+
+  /* Polices servies par le site (module @nuxt/fonts) : aucune requête vers Google côté visiteur. */
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Young Serif", Georgia, serif;
+
+  --radius-chip: 10px;
+  --radius-field: 12px;
+  --radius-card: 14px;
+  --radius-icon: 16px;
+
+  --shadow-card: 0 1px 2px rgb(21 26 51 / 0.05), 0 8px 24px rgb(21 26 51 / 0.08);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Young Serif n'existe qu'en une graisse : le navigateur ne doit pas en fabriquer un faux gras. */
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis-weight: none;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-soft);
+    color: var(--color-ink);
+  }
+}
