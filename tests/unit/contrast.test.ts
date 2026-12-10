@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
  * atteindre le contraste WCAG AA (4,5 pour 1). Les couleurs sont lues dans main.css : changer une
  * teinte qui rend un texte illisible fait échouer ce test.
  */
-const css = readFileSync(fileURLToPath(new URL('../app/assets/css/main.css', import.meta.url)), 'utf8')
+const css = readFileSync(fileURLToPath(new URL('../../app/assets/css/main.css', import.meta.url)), 'utf8')
 const colors = Object.fromEntries(
   [...css.matchAll(/--color-([a-z-]+):\s*(#[0-9a-f]{6})/gi)].map(([, name, hex]) => [name, hex])
 ) as Record<string, string>
@@ -32,7 +32,7 @@ const pairs: Array<[string, string]> = [
   ['brand', 'surface'], ['brand', 'ground'], ['brand', 'brand-soft'],
   ['white', 'brand'], ['white', 'brand-strong'], ['on-brand-muted', 'brand'], ['on-brand-muted', 'brand-strong'],
   ['ok', 'surface'], ['ok', 'ground'], ['ok', 'ok-soft'],
-  ['danger', 'surface'], ['danger', 'ground'], ['danger', 'danger-soft']
+  ['danger', 'surface'], ['danger', 'ground'], ['danger', 'danger-soft'], ['white', 'danger']
 ]
 
 describe('contrastes de la palette', () => {

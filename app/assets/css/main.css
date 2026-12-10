@@ -5,7 +5,7 @@
  *
  * Les couleurs portent des noms de rôle : un composant écrit bg-brand ou text-muted, jamais une
  * teinte brute. La palette par défaut de Tailwind est retirée, donc seules ces couleurs existent.
- * tests/contrast.test.ts vérifie que les associations texte / fond restent lisibles (WCAG AA).
+ * tests/unit/contrast.test.ts vérifie que les associations texte / fond restent lisibles (WCAG AA).
  */
 @theme {
   --color-*: initial;
@@ -57,8 +57,11 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Young Serif n'existe qu'en une graisse : le navigateur ne doit pas en fabriquer un faux gras. */
-  h1, h2, h3, .font-display {
+  /*
+   * Titres de page et de section en Young Serif. Les titres plus petits (h3 : carte, bloc) restent
+   * en Figtree. Young Serif n'existe qu'en une graisse : le navigateur ne doit pas en fabriquer un faux gras.
+   */
+  h1, h2, .font-display {
     font-family: var(--font-display);
     font-weight: 400;
     font-synthesis-weight: none;
@@ -74,4 +77,13 @@
     background-color: var(--color-brand-soft);
     color: var(--color-ink);
   }
+}
+
+/*
+ * Trame de points, rappel des tissus teints : remplace une photo absente. Les points prennent la
+ * couleur du texte, réglée avec une opacité (ex. « pattern-dots bg-brand-soft text-brand/20 »).
+ */
+@utility pattern-dots {
+  background-image: radial-gradient(currentColor 1.3px, transparent 1.6px);
+  background-size: 12px 12px;
 }

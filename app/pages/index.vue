@@ -25,5 +25,13 @@ const online = computed(() => health.value?.status === 'ok')
       />
       API factice {{ online ? 'en ligne' : 'injoignable' }}
     </p>
+    <div class="mt-6">
+      <UiButton
+        to="/design"
+        variant="secondary"
+      >
+        Voir les composants
+      </UiButton>
+    </div>
   </main>
 </template>
